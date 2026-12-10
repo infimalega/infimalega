@@ -1,0 +1,30 @@
+.policy-content {
+  width: min(100% - 2 * var(--gutter), 68ch);
+  margin-inline: auto;
+  padding-block: clamp(5.5rem, 12vw, 9rem) 5rem;
+  color: var(--ink);
+  font-size: clamp(.95rem, 1.4vw, 1.05rem);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.policy-content h1 {
+  margin-block-end: .55rem;
+  font: 500 clamp(2.5rem, 7vw, 5rem)/.97 var(--display-type);
+  text-transform: lowercase;
+}
+
+.policy-content h2 { font-size: 1.15rem; font-weight: 600; }
+.policy-content p { margin-block-start: .55rem; }
+.policy-content section { margin-block-start: 1.65rem; }
+.policy-content :target { scroll-margin-block-start: 4.5rem; }
+.policy-language { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); font-size: .85rem; }
+.policy-content a { text-decoration: underline; text-underline-offset: .18em; }
+.policy-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}

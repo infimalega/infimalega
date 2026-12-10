@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0d0a0f">
+  <title>Infimalega · Studio 3D</title>
+  <link rel="icon" href="../media/portfolio/croce.png">
+  <link rel="stylesheet" href="../portfolio.css">
+  <link rel="stylesheet" href="../archive-poster.css">
+  <link rel="stylesheet" href="../home-archive-editorial.css">
+  <link rel="stylesheet" href="landing.css?v=studio-loading">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
+  </script>
+  <script src="../logo-3d.js" defer></script>
+  <script>
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const root = document.documentElement;
+      root.classList.add("walk-loading");
+      const returning = performance.getEntriesByType("navigation")[0]?.type === "back_forward";
+      if (!returning && (!location.hash || location.hash === "#inizio")) {
+        root.classList.add("walk-booting");
+        setTimeout(() => {
+          if (!root.classList.contains("walk-booting")) return;
+          root.classList.add("walk-load-timeout");
+          root.classList.remove("walk-loading", "walk-booting");
+          window.dispatchEvent(new Event("studio-load-timeout"));
+        }, 45000);
+      }
+    }
+  </script>
+  <script src="landing.js?v=studio-loading-2" type="module" onerror="document.documentElement.classList.remove('walk-loading', 'walk-booting')"></script>
+  <script src="editorial.js?v=english" type="module"></script>
+</head>
+<body>
+  <div class="walk-loader">
+    <img src="../media/portfolio/croce.png" alt="" width="280" height="279" draggable="false">
+    <progress id="studio-load-progress" max="100" value="0" aria-label="Loading Studio 3D"></progress>
+  </div>
+  <header class="site-header walk-header">
+    <a class="site-mark" href="../index.html#film" aria-label="Infimalega, back to the homepage">
+      <img src="../media/portfolio/croce.png" alt="" width="280" height="279" draggable="false">
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../about.html">About</a>
+      <a href="#archive">Archive</a>
+      <a href="#contatti">Contact</a>
+    </nav>
+  </header>
+  <main id="inizio">
+    <h1 class="visually-hidden">Infimalega</h1>
+    <div class="walk-route">
+      <div class="walk-screen" aria-hidden="true" hidden></div>
+      <div class="walk-chapters">
+        <section id="amore-tossico" class="walk-chapter" data-scene="amore" data-focus-x=".52" data-focus-y=".28">
+          <div id="attraversa" class="walk-entry" aria-hidden="true"></div>
+          <div class="walk-stage">
+            <img class="walk-photo" src="../media/portfolio/amore-02.webp" alt="" width="1088" height="1360" fetchpriority="high" draggable="false">
+            <div class="walk-caption">
+              <h2><a href="../amore-tossico.html">Amore Tossico<span class="home-title-arrow" aria-hidden="true"></span></a></h2>
+              <a class="walk-scroll" href="#attraversa">Scroll<span class="home-title-arrow" aria-hidden="true"></span></a>
+            </div>
+          </div>
+          <div class="walk-editorial walk-editorial--amore">
+            <div class="walk-note walk-note--amore" lang="en">
+              <p class="walk-margin">Proximity without lineage</p>
+              <p>Off-white cotton, intentionally stained</p>
+            </div>
+            <div class="walk-insert walk-insert--amore-photos">
+              <a class="walk-diptych" href="../amore-tossico.html#lookbook">
+                <img src="../media/portfolio/amore-03.webp" alt="Portrait with red makeup and an open mouth" width="1088" height="1360" loading="lazy" decoding="async" draggable="false">
+                <img src="../media/portfolio/amore-01.webp" alt="The Amore Tossico group between red curtains" width="1440" height="1800" loading="lazy" decoding="async" draggable="false">
+              </a>
+            </div>
+            <figure class="walk-insert walk-insert--amore-prints">
+              <a class="walk-prints walk-prints--wide" href="../amore-tossico.html#lookbook">
+                <img src="../media/amore-tossico-10.webp" alt="Figure in ivory with arms outstretched on stage" width="1200" height="1499" loading="lazy" decoding="async" draggable="false">
+                <img src="../media/portfolio/runway-extra-10.webp" alt="Infimalega stickers and garments on a red plaid table" width="1440" height="960" loading="lazy" decoding="async" draggable="false">
+              </a>
+              <figcaption class="walk-story" lang="en">A non-biological family.</figcaption>
+            </figure>
+            <figure class="walk-insert walk-insert--amore-film" data-walk-film>
+              <video src="editorial/amore-loop.mp4" poster="../media/portfolio/amore-tossico-film.jpg" width="512" height="288" muted loop playsinline preload="none" disablepictureinpicture aria-label="Excerpt from the Amore Tossico film"></video>
+              <figcaption>
+                <a href="../amore-tossico.html#amore-film">A Short Story <span class="home-title-arrow" aria-hidden="true"></span></a>
+                <button type="button" data-walk-play hidden>Play</button>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+        <section id="cuvee-semaine" class="walk-chapter" data-scene="cuvee" data-focus-x=".5" data-focus-y=".47">
+          <div class="walk-stage">
+            <img class="walk-photo" src="sharp-scenes/cuvee-film-poster.webp" alt="" width="1450" height="1080" loading="lazy" decoding="async" draggable="false">
+            <div class="walk-caption">
+              <h2><a href="../cuvee-semaine.html">Cuvée Semaine<span class="home-title-arrow" aria-hidden="true"></span></a></h2>
+            </div>
+          </div>
+          <div class="walk-editorial walk-editorial--cuvee">
+            <figure class="walk-insert walk-insert--cuvee-film" data-walk-film>
+              <video src="editorial/cuvee-loop.mp4" poster="../media/portfolio/cuvee-semaine-film.jpg" width="512" height="382" muted loop playsinline preload="none" disablepictureinpicture aria-label="Excerpt from the Cuvée Semaine film"></video>
+              <figcaption>
+                <a href="../cuvee-semaine.html#cuvee-semaine-film">Film <span class="home-title-arrow" aria-hidden="true"></span></a>
+                <button type="button" data-walk-play hidden>Play</button>
+              </figcaption>
+            </figure>
+            <a class="walk-insert walk-insert--cuvee-look" href="../cuvee-semaine.html#lookbook">
+              <img src="../media/portfolio/cuvee-02.webp" alt="Back of the garment with a graphic print" width="1020" height="1360" loading="lazy" decoding="async" draggable="false">
+            </a>
+            <figure class="walk-insert walk-insert--cuvee-prints">
+              <a class="walk-prints" href="../cuvee-semaine.html#lookbook">
+                <img src="../media/editorial/cuvee-09.webp" alt="Tilted black cap and a black shirt with red lettering" width="1080" height="1440" loading="lazy" decoding="async" draggable="false">
+                <img src="../media/editorial/cuvee-10.webp" alt="Back of the black shirt with red and grey lettering" width="1080" height="1440" loading="lazy" decoding="async" draggable="false">
+              </a>
+              <figcaption class="walk-story">Lookbook · Outfit 03</figcaption>
+            </figure>
+          </div>
+        </section>
+        <section id="street-study" class="walk-chapter" data-scene="street" data-focus-x=".73" data-focus-y=".5">
+          <div class="walk-stage">
+            <img class="walk-photo" src="../media/portfolio/street-01.webp" alt="" width="1800" height="1200" loading="lazy" decoding="async" draggable="false">
+            <div class="walk-caption">
+              <h2><a href="../street-study.html">Street Study<span class="home-title-arrow" aria-hidden="true"></span></a></h2>
+            </div>
+          </div>
+          <div class="walk-editorial walk-editorial--street">
+            <a class="walk-insert walk-insert--street-photos walk-diptych" href="../street-study.html#lookbook">
+              <img src="../media/portfolio/street-02.webp" alt="Close-up with bright eye makeup" width="1088" height="1360" loading="lazy" decoding="async" draggable="false">
+              <img src="../media/portfolio/street-03.webp" alt="Full-length look against a red backdrop" width="1088" height="1360" loading="lazy" decoding="async" draggable="false">
+            </a>
+            <p class="walk-note walk-note--street walk-margin" lang="en">Romantic punk in the urban land.</p>
+            <figure class="walk-insert walk-insert--street-prints">
+              <a class="walk-prints walk-prints--wide" href="../street-study.html#lookbook">
+                <img src="../media/street-study-02.webp" alt="Keys and chains pinned to a grey jacket" width="1200" height="1500" loading="lazy" decoding="async" draggable="false">
+                <img src="../media/street-study-16.webp" alt="Figure in a light blue shirt among the hanging laundry" width="1200" height="1500" loading="lazy" decoding="async" draggable="false">
+              </a>
+              <figcaption class="walk-story" lang="en">Each piece exists as a singular 1/1 archive unit.</figcaption>
+            </figure>
+          </div>
+        </section>
+        <section id="insecto" class="walk-chapter" data-scene="insecto" data-focus-x=".5" data-focus-y=".24">
+          <div class="walk-stage">
+            <img class="walk-photo" src="../media/editorial/insecto-12.webp" alt="" width="960" height="1440" loading="lazy" decoding="async" draggable="false">
+            <div class="walk-caption">
+              <h2><a href="../insecto.html">Insecto<span class="home-title-arrow" aria-hidden="true"></span></a></h2>
+            </div>
+          </div>
+          <div class="walk-editorial walk-editorial--insecto">
+            <p class="walk-note walk-note--insecto walk-margin" lang="en">Vertical red striping</p>
+            <figure class="walk-insert walk-insert--insecto-photos">
+              <a class="walk-insecto-photos" href="../insecto.html#lookbook">
+                <img src="../media/editorial/insecto-06.webp" alt="Figure in a white shirt against red stripes" width="960" height="1440" loading="lazy" decoding="async" draggable="false">
+                <img src="../media/editorial/insecto-07.webp" alt="Two figures against a striped backdrop" width="960" height="1440" loading="lazy" decoding="async" draggable="false">
+              </a>
+              <figcaption lang="en">Spectacle as structural corrosion</figcaption>
+            </figure>
+            <figure class="walk-insert walk-insert--insecto-prints">
+              <a class="walk-prints walk-prints--wide" href="../insecto.html#lookbook">
+                <img src="../media/editorial/insecto-04.webp" alt="Figure with a white-painted face lying on a chequered floor" width="1600" height="1067" loading="lazy" decoding="async" draggable="false">
+                <img src="../media/editorial/insecto-11.webp" alt="The Insecto group on a rooftop in front of a pink façade" width="1600" height="1067" loading="lazy" decoding="async" draggable="false">
+              </a>
+              <figcaption class="walk-story" lang="en">A small circus formation in progressive decay.</figcaption>
+            </figure>
+          </div>
+        </section>
+      </div>
+    </div>
+    <div id="archive" class="home-editorial walk-archive">
+      <section class="home-archive" aria-labelledby="home-archive-title">
+        <header class="home-archive-intro">
+          <h2 class="home-archive-title" id="home-archive-title"><a class="home-title-link" href="../shop.html">Archive<span class="home-title-arrow" aria-hidden="true"></span></a></h2>
+          <p class="home-archive-note" lang="en">1/1 UNBUILT ANTI-FASHION — NAPLES 2024</p>
+        </header>
+        <a id="infimalega-bandiera" class="archive-poster-flag" href="../shop.html" aria-label="Open the archive from the Infimalega flag" draggable="false">
+          <img src="../media/portfolio/bandiera-infimalega.webp" width="1085" height="1715" alt="Red and blue Infimalega flag tied to a frame made of branches" loading="lazy" fetchpriority="low" decoding="async" draggable="false">
+        </a>
+        <section id="archive-poster" class="archive-poster" aria-label="Archive">
+          <a class="archive-poster-images" href="../shop.html" aria-label="Open the archive" draggable="false">
+            <img draggable="false" src="../media/portfolio/archive-print.webp" width="1280" height="1280" alt="" loading="lazy" fetchpriority="low" decoding="async">
+            <img draggable="false" src="../media/portfolio/archive-print.webp" width="1280" height="1280" alt="" loading="lazy" fetchpriority="low" decoding="async">
+          </a>
+          <div class="archive-poster-front" lang="en">
+            <div class="archive-poster-prompt">
+              Still looking?<br>
+              Seeing double?<br>
+              <label>Yes <input type="radio" name="vista"></label>
+              <label>Maybe twice <input type="radio" name="vista"></label><br>
+              <label>Which piece was it?<br><input type="text" size="20" form="archive-poster-form" autocomplete="off"></label>
+            </div>
+            <a class="archive-poster-corner" href="../shop.html">Archive<br>1/1 pieces</a>
+            <form id="archive-poster-form" class="archive-poster-form" action="../shop.html" method="get" autocomplete="off">
+              <div class="archive-poster-reply">
+                <label>Still thinking<br>about it?<br><textarea rows="3" cols="20"></textarea></label><br>
+                <label>piece <input type="text" size="15"></label><br>
+                <label>size <input type="text" size="15"></label><br>
+                <small>See if it’s still there.</small><br>
+                <span class="archive-poster-control"><input type="submit" value="ENTER"></span>
+              </div>
+            </form>
+            <a class="archive-poster-thumb" href="../shop.html" draggable="false">
+              <img draggable="false" src="../media/portfolio/archive-print.webp" width="40" height="36" alt="" loading="lazy" fetchpriority="low">
+              Take another look
+            </a>
+          </div>
+        </section>
+
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer" id="contatti">
+    <div class="footer-links">
+      <h2>Contact</h2>
+      <a href="mailto:infimalega@gmail.com">Email</a>
+      <a href="https://www.instagram.com/infimalega/" rel="external">Instagram</a>
+      <a href="../blog.html">Blog</a>
+      <img class="footer-label" draggable="false" src="../media/portfolio/footer-etichetta.webp" alt="Infimalega label" width="384" height="245" loading="lazy" fetchpriority="low" decoding="async">
+    </div>
+  </footer>
+</body>
+</html>

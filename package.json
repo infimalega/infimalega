@@ -1,0 +1,17 @@
+{
+  "name": "infimalega-admin",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "python3 build.py",
+    "db:local": "wrangler d1 migrations apply infimalega --local",
+    "dev": "wrangler dev --ip 127.0.0.1 --port 8793"
+  },
+  "devDependencies": {
+    "wrangler": "4.169.1",
+    "esbuild": "0.28.2"
+  }
+}

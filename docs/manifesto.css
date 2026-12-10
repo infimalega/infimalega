@@ -1,0 +1,60 @@
+:root {
+  color-scheme: dark;
+  background: #000;
+  color: #00ff00;
+}
+
+body {
+  margin: 0;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+.manifesto {
+  width: min(var(--measure, 89vw), 100% - 2rem);
+  margin-inline: auto;
+  padding-block: clamp(.65rem, 1.2vw, 2rem) 3rem;
+  text-align: center;
+}
+
+.manifesto p {
+  margin: 0;
+  font: clamp(1.25rem, 2.38vw, 4.25rem)/1.15 "Times New Roman", Times, serif;
+  overflow-wrap: break-word;
+}
+
+.manifesto form {
+  margin-block-start: .4rem;
+  color-scheme: light;
+}
+
+.manifesto:is([data-part="1"], [data-part="3"], [data-part="5"]) {
+  --measure: 81vw;
+}
+
+.manifesto:is([data-part="1"], [data-part="3"], [data-part="5"]) p {
+  text-transform: uppercase;
+}
+
+.manifesto[data-part="5"] {
+  --measure: 77vw;
+}
+
+.manifesto[data-part="6"] {
+  --measure: clamp(21rem, 40vw, 68rem);
+  padding-block-start: 10svh;
+}
+
+.manifesto[data-part="6"] p {
+  padding: clamp(1.6rem, 3.7vw, 6rem) clamp(1rem, 2vw, 3rem);
+  background: #00ff00;
+  color: #000;
+  font: 700 clamp(1rem, 1.62vw, 2.75rem)/1.15 "Courier New", monospace;
+  text-transform: uppercase;
+}
+
+.manifesto[data-part="6"] form { margin-block-start: 9svh; }
+
+@media (max-width: 43rem) {
+  .manifesto { width: min(92vw, 100% - 2rem); }
+}

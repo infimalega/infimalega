@@ -1,0 +1,27 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "infimalega",
+  "main": "admin/worker.js",
+  "compatibility_date": "2026-11-25",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./docs",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "not_found_handling": "404-page",
+    "run_worker_first": [
+      "/", "/*.html", "/admin", "/admin/*", "/api/admin/*", "/uploads/*", "/studio-3d", "/studio-3d/",
+      "/media/*.mp4", "/media/*.webm"
+    ]
+  },
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "infimalega",
+    "database_id": "00000000-0000-4000-8000-000000000001"
+  }],
+  "kv_namespaces": [{
+    "binding": "MEDIA",
+    "id": "00000000000000000000000000000001"
+  }]
+}
