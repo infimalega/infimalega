@@ -4,6 +4,7 @@
   "account_id": "24ee99ae9bb73590e4fa7e56a5e5e6bb",
   "main": "admin/worker.js",
   "compatibility_date": "2026-11-25",
+  "keep_vars": true,
   "workers_dev": true,
   "preview_urls": false,
   "assets": {

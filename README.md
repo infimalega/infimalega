@@ -11,16 +11,20 @@ npm run dev
 
 Il sito si apre su [localhost:8793](http://127.0.0.1:8793/). L’[area admin](http://127.0.0.1:8793/admin/) mostra il login quando sono configurati GitHub e gli account autorizzati.
 
-## Account e prima pubblicazione
+## Attivazione dell’admin
 
-1. Il proprietario crea un repository privato su GitHub e invita **Dacuj**. Collega il repository a Workers Builds nel suo account Cloudflare, sul piano Workers Free. Comando di build `npm run build`, comando di deploy `npx wrangler deploy`.
-2. Nel suo account Cloudflare crea un database D1 e uno spazio Workers KV. Sostituisci gli identificativi di prova in `wrangler.jsonc` e applica le migrazioni al database scelto. Configura prima un indirizzo di prova, con risorse separate da quelle definitive se vengono usate entrambe contemporaneamente.
-3. Registra un’app OAuth nel GitHub del proprietario. Imposta come callback l’origine di prova seguita da `/api/admin/callback`. Aggiungi la callback del dominio ufficiale al momento del passaggio. Per usare la prova in locale, registra anche `http://127.0.0.1:8793/api/admin/callback` o usa un’app OAuth di prova distinta.
-4. Imposta `PUBLIC_ORIGIN` sull’origine autorizzata, senza barra finale, `GITHUB_CLIENT_ID` sul client ID dell’app e `GITHUB_EDITOR_IDS` sugli ID numerici GitHub dei due editor, separati da virgola. Imposta `GITHUB_CLIENT_SECRET` nei segreti del Worker. In locale, gli stessi valori possono andare in `.dev.vars`, che è escluso da Git.
-5. Prima di collegare il dominio, importa il contenuto salvato dalla dashboard attuale conservando revisione e dati della riga `content`. Se ci sono caricamenti già pubblicati, copia i file e i relativi metadati mantenendo i nomi degli oggetti. Verifica contenuti, accesso dei due editor, caricamenti e riproduzione dei video in Safari.
+L’[anteprima Cloudflare](https://infimalega.infimalega.workers.dev/) usa Workers Free. D1 e Workers KV sono già collegati. Sul Worker, `PUBLIC_ORIGIN` indica l’anteprima e `GITHUB_EDITOR_IDS` autorizza gli account personali `infimalega` e `Dacuj`. I deploy conservano le variabili impostate su Cloudflare.
+
+1. Dal GitHub `infimalega`, apri [New OAuth App](https://github.com/settings/applications/new). Inserisci `Infimalega Admin` come **Application name**, `https://infimalega.infimalega.workers.dev/` come **Homepage URL** e `https://infimalega.infimalega.workers.dev/api/admin/callback` come **Authorization callback URL**. Il login usa il flusso web. Lascia disattivato **Enable Device Flow**.
+2. Salva l’app e genera il **Client Secret**. Apri **Settings → Variables and Secrets** del [Worker Infimalega](https://dash.cloudflare.com/24ee99ae9bb73590e4fa7e56a5e5e6bb/workers/services/view/infimalega/production). Aggiungi il Client ID come **Text** con nome `GITHUB_CLIENT_ID` e il Client Secret come **Secret** con nome `GITHUB_CLIENT_SECRET`. Clicca **Deploy**. Inserisci il Client Secret direttamente in Cloudflare.
+3. Apri [l’admin](https://infimalega.infimalega.workers.dev/admin/) e accedi con il GitHub `infimalega`. Davide può accedere con `Dacuj`. Per le prove in locale, imposta i valori in `.dev.vars`, escluso da Git, e aggiungi la callback `http://127.0.0.1:8793/api/admin/callback` all’app oppure usa un’app OAuth locale distinta.
+
+## Deploy da GitHub
+
+Il proprietario collega `infimalega/infimalega` scegliendo solo quel repository in **Settings → Builds** del Worker. Usa `main` come branch di produzione, `npm run build` come comando di build e `npx wrangler deploy` come comando di deploy.
 
 La dashboard pubblica su D1 testi, stato dei capi e collegamenti ai media. I nuovi file passano da Workers KV, con un limite di 12 MiB per foto e 25 MiB per video. L’autorizzazione all’admin è distinta dall’accesso al repository. Per revocare l’accesso, rimuovi l’ID GitHub dalla configurazione degli editor e ripubblica la configurazione.
 
 ## Dominio
 
-`www.infimalega.com` è collegato a Google Sites e i DNS attuali rispondono da Aruba. Il proprietario deve accedere al pannello che gestisce il dominio per predisporre il passaggio. Prima di delegare la zona a Cloudflare, copia i record in uso, compresi quelli della posta. Collega il dominio al Worker dopo il collaudo e verifica in HTTPS sia il sito sia l’admin dal nuovo indirizzo.
+`www.infimalega.com` è collegato a Google Sites e i DNS attuali rispondono da Aruba. Prima del passaggio, importa le modifiche della dashboard precedente conservando la revisione e i dati della riga `content`. Copia gli eventuali caricamenti con i loro metadati e gli stessi nomi. Il proprietario accede al pannello del dominio e copia i record DNS in uso, compresi quelli della posta, prima di delegare la zona a Cloudflare. Dopo il collaudo, collega il dominio al Worker, aggiungi la callback del dominio ufficiale nell’app OAuth, aggiorna `PUBLIC_ORIGIN` in Cloudflare e verifica sito e login in HTTPS.
