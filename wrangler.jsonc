@@ -1,9 +1,10 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "infimalega",
+  "account_id": "24ee99ae9bb73590e4fa7e56a5e5e6bb",
   "main": "admin/worker.js",
   "compatibility_date": "2026-11-25",
-  "workers_dev": false,
+  "workers_dev": true,
   "preview_urls": false,
   "assets": {
     "directory": "./docs",
@@ -18,10 +19,10 @@
   "d1_databases": [{
     "binding": "DB",
     "database_name": "infimalega",
-    "database_id": "00000000-0000-4000-8000-000000000001"
+    "database_id": "34ab2d0c-8bea-49ac-8d80-da1920e9d5c6"
   }],
   "kv_namespaces": [{
     "binding": "MEDIA",
-    "id": "00000000000000000000000000000001"
+    "id": "0f9c7698a4f9434bbb8f6e6490eca149"
   }]
 }
