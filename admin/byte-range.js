@@ -22,18 +22,23 @@ export function withByteRange(request, response, size = Number(response.headers.
   let skip = start, left = count;
   const body = new ReadableStream({
     async pull(controller) {
-      const {value,done} = await reader.read();
-      if (done) return controller.close();
-      const from = Math.min(skip,value.byteLength);
-      skip -= from;
-      const bytes = value.subarray(from,from+left);
-      if (bytes.byteLength) {
+      // The pending read needs a chunk even when the range starts past several source chunks.
+      for (;;) {
+        const {value,done} = await reader.read();
+        if (done) return controller.close();
+        if (skip >= value.byteLength) {
+          skip -= value.byteLength;
+          continue;
+        }
+        const bytes = value.subarray(skip,skip+left);
+        skip = 0;
         controller.enqueue(bytes);
         left -= bytes.byteLength;
-      }
-      if (!left) {
-        controller.close();
-        await reader.cancel();
+        if (!left) {
+          controller.close();
+          void reader.cancel().catch(() => {});
+        }
+        return;
       }
     },
     cancel(reason) { return reader.cancel(reason); },
