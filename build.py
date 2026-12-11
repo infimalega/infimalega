@@ -58,9 +58,15 @@ def inner_header(current=None):
 </header>"""
 
 
-def document(name, title, class_name, content, *, styles=("site.css",), script=None, defer_script=True, favicon=None, theme_color="#000000", lang="en"):
+def icon_links(prefix=""):
+    return (
+        f'<link rel="icon" href="{prefix}favicon.ico?v=rounded" sizes="16x16 32x32 48x48">\n'
+        f'<link rel="apple-touch-icon" href="{prefix}apple-touch-icon.png" sizes="180x180">'
+    )
+
+
+def document(name, title, class_name, content, *, styles=("site.css",), script=None, defer_script=True, theme_color="#000000", lang="en"):
     page_title = "Infimalega" if title == "Infimalega" else title + " · Infimalega"
-    icon = f'<link rel="icon" type="image/png" href="{favicon}">\n' if favicon else ""
     css = "\n".join(f'<link rel="stylesheet" href="{source}">' for source in (*styles, "display-type.css?v=tt-ricks", "inner-nav.css?v=lowercase"))
     js = f'<script src="{script}"{" defer" if defer_script else ""}></script>' if script else ""
     (OUTPUT / name).write_text(f"""<!doctype html>
@@ -71,7 +77,8 @@ def document(name, title, class_name, content, *, styles=("site.css",), script=N
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="{theme_color}">
 <title>{escape(page_title)}</title>
-{icon}{css}
+{icon_links()}
+{css}
 <script src="media-guard.js" defer></script>
 <script src="inner-nav.js?v=page-wipe"></script>
 <script src="logo-3d.js?v=medium-8s" defer></script>
@@ -187,7 +194,7 @@ document("about.html", "About", "about-document", f"""
       </form>
     </div>
   </section>
-</main>""", styles=ABOUT_STYLES, favicon="media/portfolio/croce.png", theme_color="#007100")
+</main>""", styles=ABOUT_STYLES, theme_color="#007100")
 
 PHOTO_VIEWER = """<dialog class="viewer" aria-labelledby="viewer-title">
   <div class="viewer-toolbar">
@@ -398,6 +405,7 @@ for part, (name, paragraph, destination) in enumerate(
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#000000">
 <title>Manifesto</title>
+{icon_links()}
 <link rel="stylesheet" href="manifesto.css?v=neon">
 </head>
 <body>
@@ -550,7 +558,7 @@ document("shop.html", "Archive", "shop-page", f"""
   <div class="shop-grid">
 {cards}
   </div>
-</main>""", styles=SHOP_STYLES, favicon="media/portfolio/croce.png", theme_color="#ffffff")
+</main>""", styles=SHOP_STYLES, theme_color="#ffffff")
 
 for record in PRODUCTS:
     document(
@@ -560,7 +568,6 @@ for record in PRODUCTS:
         shop_item(record),
         styles=SHOP_STYLES,
         script="portfolio.js",
-        favicon="media/portfolio/croce.png",
         theme_color="#ffffff",
     )
 
@@ -580,11 +587,10 @@ document("contatti.html", "Contact", "contact", f"""
     </address>
   </div>
 </main>""", styles=("site.css", "terminal-pulse.css", "contact.css?v=terminal"), script="contact.js?v=terminal-7",
-         defer_script=False, favicon="media/portfolio/croce.png")
+         defer_script=False)
 
 for filename, title, language, content in policy_pages(SITE_OPERATOR, SITE_LOCATION, EMAIL_ADDRESS, inner_header()):
-    document(filename, title, "policy-page", content, styles=("portfolio.css", "policy.css"),
-             favicon="media/portfolio/croce.png", lang=language)
+    document(filename, title, "policy-page", content, styles=("portfolio.css", "policy.css"), lang=language)
 
 document("blog.html", "Blog", "blog-document", f"""
 {inner_header()}
@@ -592,7 +598,7 @@ document("blog.html", "Blog", "blog-document", f"""
   <h1 id="blog-title">Blog</h1>
   <img class="blog-flag" src="{FLAG_IMAGE}" width="1085" height="1715"
     alt="{FLAG_ALT}" draggable="false" decoding="async">
-</main>""", styles=("portfolio.css", "blog.css"), favicon="media/portfolio/croce.png", theme_color="#0d0a0f")
+</main>""", styles=("portfolio.css", "blog.css"), theme_color="#0d0a0f")
 
 (OUTPUT / "404.html").write_text(f"""<!doctype html>
 <html lang="en">
@@ -602,6 +608,7 @@ document("blog.html", "Blog", "blog-document", f"""
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0d0a0f">
 <title>404 — Not found · Infimalega</title>
+{icon_links(NOT_FOUND_BASE)}
 <link rel="stylesheet" href="{NOT_FOUND_BASE}portfolio.css">
 <style>
   body {{
