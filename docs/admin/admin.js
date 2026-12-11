@@ -219,10 +219,20 @@ function render() {
 }
 
 function loginView(configured = true) {
-  const error = {
+  const errors = {
     retry:'Accesso interrotto. Riprova con GitHub.',
     denied:'Questo account GitHub non è autorizzato.',
-  }[new URLSearchParams(location.search).get('login')];
+    expired:'La richiesta di accesso è scaduta. Riprova da questa pagina.',
+    'oauth-credentials':'GitHub ha rifiutato le credenziali dell’app. Il proprietario può controllare il Client ID e il Client Secret in Cloudflare.',
+    'oauth-callback':'GitHub ha rifiutato l’indirizzo di ritorno. Il proprietario può controllare la callback nell’app OAuth.',
+    'verify-email':'GitHub richiede la verifica dell’indirizzo email principale prima dell’accesso.',
+    'github-token':'GitHub non ha completato la richiesta di accesso. Riprova tra poco.',
+    'github-profile':'GitHub non ha restituito il profilo. Riprova tra poco.',
+    github:'La verifica con GitHub non è riuscita. Riprova tra poco.',
+    session:'GitHub ha verificato l’account, ma la sessione non è stata salvata. Riprova tra poco.',
+  };
+  const reason = new URLSearchParams(location.search).get('login');
+  const error = Object.hasOwn(errors,reason) ? errors[reason] : '';
   app.innerHTML=`<main class="login"><div class="panel">${brand}
     <h1>Accesso admin</h1>
     ${error ? `<p class="feedback error" role="alert">${error}</p>` : ''}

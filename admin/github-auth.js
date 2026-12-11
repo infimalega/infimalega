@@ -28,6 +28,10 @@ function redirect(location, cookies = []) {
   return new Response(null, {status:303,headers});
 }
 
+function loginFailure(url, reason) {
+  return redirect('/admin/?login=' + reason, [cookie(stateName,'',0,url)]);
+}
+
 function configured(env, url) {
   const local = ['127.0.0.1','localhost','[::1]'].includes(url.hostname);
   return Boolean(env.GITHUB_CLIENT_ID && env.GITHUB_CLIENT_SECRET && env.GITHUB_EDITOR_IDS &&
@@ -59,33 +63,50 @@ async function begin(url, env) {
 async function finish(request, url, env) {
   const clearState = cookie(stateName,'',0,url);
   const [state,verifier] = (readCookie(request,stateName) ?? '').split('.');
+  if (!hexPattern.test(state ?? '') || !hexPattern.test(verifier ?? '') || state !== url.searchParams.get('state')) {
+    return loginFailure(url,'expired');
+  }
   const code = url.searchParams.get('code');
-  if (!hexPattern.test(state ?? '') || !hexPattern.test(verifier ?? '') || state !== url.searchParams.get('state') ||
-      !code || code.length > 200) return redirect('/admin/?login=retry',[clearState]);
+  if (!code || code.length > 200) return loginFailure(url,'retry');
 
+  // Keep credentials on GitHub's declared endpoints, even if a response redirects.
   const response = await fetch('https://github.com/login/oauth/access_token',{
-    method:'POST', redirect:'error', signal:AbortSignal.timeout(8000),
-    headers:{Accept:'application/json','Content-Type':'application/x-www-form-urlencoded'},
+    method:'POST', redirect:'manual', signal:AbortSignal.timeout(8000),
+    headers:{Accept:'application/json','Content-Type':'application/x-www-form-urlencoded','User-Agent':'Infimalega'},
     body:new URLSearchParams({client_id:env.GITHUB_CLIENT_ID,client_secret:env.GITHUB_CLIENT_SECRET,
       redirect_uri:url.origin+path+'/callback',code,code_verifier:verifier}),
   });
-  const authorization = response.ok ? await response.json() : null;
-  if (typeof authorization?.access_token !== 'string') return redirect('/admin/?login=retry',[clearState]);
+  const authorization = await response.json().catch(() => null);
+  if (authorization?.error === 'incorrect_client_credentials') return loginFailure(url,'oauth-credentials');
+  if (authorization?.error === 'redirect_uri_mismatch') return loginFailure(url,'oauth-callback');
+  if (authorization?.error === 'unverified_user_email') return loginFailure(url,'verify-email');
+  if (authorization?.error === 'bad_verification_code') return loginFailure(url,'expired');
+  if (!response.ok || typeof authorization?.access_token !== 'string') {
+    console.warn('OAuth token exchange failed',response.status);
+    return loginFailure(url,'github-token');
+  }
   const identity = await fetch('https://api.github.com/user',{
-    redirect:'error', signal:AbortSignal.timeout(8000),
+    redirect:'manual', signal:AbortSignal.timeout(8000),
     headers:{Authorization:'Bearer '+authorization.access_token,Accept:'application/vnd.github+json','User-Agent':'Infimalega'},
   });
   const user = identity.ok ? await identity.json() : null;
-  if (!Number.isSafeInteger(user?.id) || typeof user.login !== 'string') return redirect('/admin/?login=retry',[clearState]);
-  if (!approved(env,user.id)) return redirect('/admin/?login=denied',[clearState]);
+  if (!Number.isSafeInteger(user?.id) || typeof user.login !== 'string') {
+    console.warn('OAuth profile lookup failed',identity.status);
+    return loginFailure(url,'github-profile');
+  }
+  if (!approved(env,user.id)) return loginFailure(url,'denied');
 
   const value = token();
   const previous = await session(request,env);
-  await env.DB.batch([
-    env.DB.prepare('DELETE FROM editor_session WHERE expires <= ? OR token_hash = ?').bind(Date.now(),previous?.key ?? ''),
-    env.DB.prepare('INSERT INTO editor_session VALUES (?, ?, ?, ?)')
-      .bind(hex(await sha256(value)),String(user.id),user.login,Date.now()+sessionSeconds*1000),
-  ]);
+  try {
+    await env.DB.batch([
+      env.DB.prepare('DELETE FROM editor_session WHERE expires <= ? OR token_hash = ?').bind(Date.now(),previous?.key ?? ''),
+      env.DB.prepare('INSERT INTO editor_session VALUES (?, ?, ?, ?)')
+        .bind(hex(await sha256(value)),String(user.id),user.login,Date.now()+sessionSeconds*1000),
+    ]);
+  } catch {
+    return loginFailure(url,'session');
+  }
   return redirect('/admin/',[clearState,cookie(sessionName,value,sessionSeconds,url)]);
 }
 
@@ -106,7 +127,10 @@ export async function accountRoute(request,url,env,action) {
   if (!configured(env,url)) throw new RequestError(503,'Accesso GitHub da configurare.');
   if (action === 'login') return begin(url,env);
   try { return await finish(request,url,env); }
-  catch { return redirect('/admin/?login=retry',[cookie(stateName,'',0,url)]); }
+  catch (error) {
+    console.warn('OAuth request failed',error instanceof TypeError ? 'network or serialization' : 'unexpected error');
+    return loginFailure(url,'github');
+  }
 }
 
 export async function requireAdmin(request,env) {
